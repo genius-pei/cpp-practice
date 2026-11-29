@@ -1,0 +1,48 @@
+name: syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Compile every source in syntax-only mode
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Show toolchain
+        run: |
+          g++ --version | head -1
+          gcc --version | head -1
+      - name: Syntax check
+        run: |
+          set -u
+          report=/tmp/report.txt
+          : > "$report"
+          checked=0
+          failed=0
+          check() {
+            local compiler="$1" std="$2" file="$3" err
+            checked=$((checked + 1))
+            if ! err=$("$compiler" -std="$std" -fsyntax-only -I"$(dirname "$file")" "$file" 2>&1); then
+              failed=$((failed + 1))
+              {
+                echo "=== FAIL: $file"
+                echo "$err" | grep -E 'error:' | head -3
+                echo
+              } >> "$report"
+            fi
+          }
+          while IFS= read -r f; do check g++ c++17 "$f"; done < <(find . -name '*.cpp' -not -path './.git/*' | sort)
+          while IFS= read -r f; do check gcc c11 "$f"; done < <(find . -name '*.c' -not -path './.git/*' | sort)
+          echo "checked=$checked failed=$failed"
+          echo "----- report -----"
+          cat "$report"
+          exit 0
