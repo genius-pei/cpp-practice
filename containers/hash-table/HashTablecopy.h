@@ -138,8 +138,8 @@ struct HTIterator
 template<class K, class T, class KeyOfT, class Hash>
 class HashTable
 {
-	// 友元声明
-	template<class K, class T, class Ref, class Ptr, class KeyOfT, class Hash>
+	// 友元声明：参数名留空，避免与外层 HashTable 的模板参数同名遮蔽（GCC 直接报错）
+	template<class, class, class, class, class, class>
 	friend struct HTIterator;
 
 	typedef HashNode<T> Node;
