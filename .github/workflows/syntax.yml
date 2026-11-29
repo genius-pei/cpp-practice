@@ -43,6 +43,10 @@ jobs:
           while IFS= read -r f; do check g++ c++17 "$f"; done < <(find . -name '*.cpp' -not -path './.git/*' | sort)
           while IFS= read -r f; do check gcc c11 "$f"; done < <(find . -name '*.c' -not -path './.git/*' | sort)
           echo "checked=$checked failed=$failed"
-          echo "----- report -----"
-          cat "$report"
-          exit 0
+          if [ "$failed" -ne 0 ]; then
+            echo "----- failures -----"
+            cat "$report"
+            echo "::error::$failed of $checked sources do not compile"
+            exit 1
+          fi
+          echo "all $checked sources compile"

@@ -1,6 +1,11 @@
 # cpp-practice — 手写数据结构 / C++ 模板 / Linux 进程练习
 
+[![syntax](https://github.com/genius-pei/cpp-practice/actions/workflows/syntax.yml/badge.svg)](https://github.com/genius-pei/cpp-practice/actions/workflows/syntax.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 学习期按主题归拢的代码，不是玩具 demo：每一格都是当时真写过、跑过、调过 bug 的东西，合并自早期十来个零散练习仓库。
+
+仓库里 47 个 `.c` / `.cpp` 文件全部通过 CI 的逐文件 `-fsyntax-only`（g++ `-std=c++17` / gcc `-std=c11`，见 [`.github/workflows/syntax.yml`](.github/workflows/syntax.yml)）。语法与类型检查覆盖到编译前端为止，链接和运行行为不在 CI 范围内。
 
 主线项目看 [journal-test](https://github.com/genius-pei/journal-test)（header-only 日志库）和 [oj-vibe_coding](https://github.com/genius-pei/oj-vibe_coding)（在线判题系统）。
 
@@ -66,8 +71,8 @@ gcc c-datastructures/heap/heap_test.c c-datastructures/heap/heap.c -o heap && ./
 
 ## 说明
 
-这些代码按当时的学习顺序写，命名风格不统一（`test.cpp`、`seqlistwork.c` 这类名字保留了原样），也没有统一构建——`*_test.*` 是同期的测试或作业，接口改过几版，不保证每个都能一次编过。
+这些代码按当时的学习顺序写，命名风格不统一（`test.cpp`、`seqlistwork.c` 这类名字保留了原样），也没有统一构建——`*_test.*` 是同期的测试或作业，接口改过几版。整理进这个仓库时补了公共的编译验证：47 个源文件在 CI 上逐个 `-fsyntax-only`，缺头文件、跨目录 include 写错、重复定义这类问题都已修掉。
 
 保留它们的原因是：能看出从「照教材敲」到「自己处理边界」的过程。比如 `progress-bar/process.c` 里的 `is_finished` 状态机，是第一版在 100% 处重复换行之后补的；`rb-tree` 里两版红黑树，第二版就是在第一版漏了兄弟节点为红的分支之后重写的。
 
-MIT License。
+MIT License，见 [LICENSE](LICENSE)。
