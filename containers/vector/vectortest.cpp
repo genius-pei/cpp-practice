@@ -1,5 +1,8 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include"vector.h"
+#include<algorithm>
+#include<iostream>
+using namespace std;
 template<class Container>
 void Print(const Container& con)
 {

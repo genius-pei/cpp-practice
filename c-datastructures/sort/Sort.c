@@ -1,6 +1,6 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include"Sort.h"
-#include"stack.h"
+#include"../stack/stack.h"
 
 void swap(int* x, int* y)
 {

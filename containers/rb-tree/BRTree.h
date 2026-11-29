@@ -285,31 +285,6 @@ private:
 		return leftHeight > rightHeight ? leftHeight + 1 : rightHeight + 1;
 	}
 
-	bool Check(Node* cur, int blackNum, const int blackNumRef)
-	{
-		if (cur == nullptr)
-		{
-			if (blackNum != blackNumRef)
-			{
-				cout << "黑色节点的数量不相等" << endl;
-				return false;
-			}
-
-			return true;
-		}
-
-		if (cur->_col == RED && cur->_parent && cur->_parent->_col == RED)
-		{
-			cout << cur->_kv.first << "->" << "连续的红色节点" << endl;
-			return false;
-		}
-
-		if (cur->_col == BLACK)
-			++blackNum;
-
-		return Check(cur->_left, blackNum, blackNumRef)
-			&& Check(cur->_right, blackNum, blackNumRef);
-	}
 		 void RotateR(Node* parent)
 		 {
 			 Node* subL = parent->_left;

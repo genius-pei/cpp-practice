@@ -1,4 +1,16 @@
 #define _CRT_SECURE_NO_WARNINGS
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+/* LeetCode 风格的题解要求外部先给出结点定义，这里补一个最小可编译的版本 */
+struct TreeNode {
+    int val;
+    struct TreeNode* left;
+    struct TreeNode* right;
+};
+
 bool isUnivalTree(struct TreeNode* root) {
 
     if (root == NULL)

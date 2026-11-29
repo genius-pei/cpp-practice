@@ -1,3 +1,9 @@
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
 typedef int QDdatatype;
 
 //节点结构

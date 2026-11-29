@@ -77,7 +77,7 @@ public:
 
 };
 //————————————————————————————————————
-class Solution {
+class Solution3 {
 public:
     int MoreThanHalfNum_Solution(vector<int> numbers) {
         int cond = -1;

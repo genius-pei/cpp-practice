@@ -1,6 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"tree.h"
-#include"Queue.h"
+#include"../queue/Queue.h"
 
 BTnode* buynode(char x)
 {
